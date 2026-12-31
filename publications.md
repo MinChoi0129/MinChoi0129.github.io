@@ -49,7 +49,7 @@ title: Publications
 - **Minjae Lee**, J. Bae, J. Kim, G. W. Kim, and S. Lee. LoRa-MOS: Density-Decay-Robust LiDAR Moving Object Segmentation via Logarithmic Spatial Representation and Range-Balanced Learning. *IEEE Robotics and Automation Letters (RA-L)*, 2026.
 - S. Yeon, **Minjae Lee**, J. Bae, and S. Lee. Resolving Ambiguity in Pointing Gestures Using Contextual Reasoning from Large Language Models. *Computer Modeling in Engineering &amp; Sciences (CMES)*, 2026.
 - **Minjae Lee**, U. Kim, G. W. Kim, and S. Lee. SwiftMOS: A Fast and Lightweight Moving Object Segmentation via Feature Flowing Direct View Transformation. *IEEE Robotics and Automation Letters (RA-L)*, 2026.
-- **Minjae Lee**, S. Lee, and H. Seo. Enhancing Early Alzheimer's Disease Detection via Transfer Learning: From Big Structural MRI Datasets to Ethnically Distinct Small Cohorts. *Applied Sciences*, 16(2), 1004, 2026.
+- **Minjae Lee**, S. Lee, and H. Seo. Enhancing Early Alzheimer's Disease Detection via Transfer Learning: From Big Structural MRI Datasets to Ethnically Distinct Small Cohorts. *Applied Sciences*, 2026.
 
 ## <span class="lang-en">International Conferences</span><span class="lang-ko">국제 학회</span>
 
@@ -64,8 +64,8 @@ title: Publications
 ## <span class="lang-en">Domestic Journals</span><span class="lang-ko">국내 저널</span>
 
 - 김종민, **이민재**, 이수원. TiMo: 단안 시각 SLAM을 위한 유리 영역 분할 및 오프라인 키프레임 투표를 이용한 투명성 정보 기반 지도 정제. *한국정보기술학회논문지*, 2026.
-- **이민재**, 배지호, 이수원. Watch My Wrist: 증강현실 환경에서 카메라 시야를 벗어난 손동작 인식을 위한 손목 근육 움직임 기반 예측. *한국정보기술학회논문지*, 23(7), 167–170, 2025.
-- **이민재**, 배지호, 최상민, 이수원. 3D LiDAR 환경에서의 동적 객체 탐지 개선을 위한 평면 탐지 및 프로젝션 기반 필터. *한국정보기술학회논문지*, 22(12), 19–27, 2024.
+- **이민재**, 배지호, 이수원. Watch My Wrist: 증강현실 환경에서 카메라 시야를 벗어난 손동작 인식을 위한 손목 근육 움직임 기반 예측. *한국정보기술학회논문지*, 2025.
+- **이민재**, 배지호, 최상민, 이수원. 3D LiDAR 환경에서의 동적 객체 탐지 개선을 위한 평면 탐지 및 프로젝션 기반 필터. *한국정보기술학회논문지*, 2024.
 
 ## <span class="lang-en">Domestic Conferences</span><span class="lang-ko">국내 학회</span>
 
