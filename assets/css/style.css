@@ -1092,6 +1092,7 @@ code {
 
 .pub-chip:focus-visible,
 .pub-link:focus-visible,
+.pub-publisher input:focus-visible,
 .pub-venue input:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -1169,30 +1170,55 @@ code {
 }
 
 .pub-venue-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
-  gap: 6px;
-  padding: 10px;
+  padding: 4px 14px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   text-align: left;
 }
 
-.pub-venue {
+/* One row per publisher: publisher on the left, its venues on the right. */
+.pub-group {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 4px 12px;
+  align-items: start;
+  padding: 8px 0;
+}
+
+.pub-group+.pub-group {
+  border-top: 1px solid var(--border);
+}
+
+.pub-group-venues {
   display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.pub-publisher,
+.pub-venue {
+  display: inline-flex;
   align-items: center;
+  justify-self: start;
   gap: 8px;
   padding: 6px 8px;
   border-radius: 8px;
   font-size: 14px;
+  line-height: 1.3;
   cursor: pointer;
 }
 
+.pub-publisher {
+  font-weight: 700;
+}
+
+.pub-publisher:hover,
 .pub-venue:hover {
   background: rgba(0, 0, 0, 0.04);
 }
 
+.pub-publisher input,
 .pub-venue input {
   margin: 0;
   accent-color: var(--accent);
@@ -1200,10 +1226,20 @@ code {
 }
 
 .pub-venue-n {
-  margin-left: auto;
   color: var(--muted);
   font-size: 12px;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .pub-group {
+    grid-template-columns: 1fr;
+  }
+
+  .pub-group-venues {
+    padding-left: 20px;
+  }
 }
 
 .pub-status {

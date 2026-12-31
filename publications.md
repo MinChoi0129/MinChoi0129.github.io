@@ -16,7 +16,7 @@ title: Publications
 <div class="pub-tools" id="pub-tools" hidden>
   <div class="pub-tools-bar">
     <button type="button" class="pub-chip" id="pub-first" aria-pressed="false"><span class="lang-en">1st author only</span><span class="lang-ko">1저자만</span></button>
-    <button type="button" class="pub-chip" id="pub-venue-btn" aria-expanded="false" aria-controls="pub-venue-panel"><span class="lang-en">Venue</span><span class="lang-ko">학회·저널</span> <span class="pub-badge" id="pub-venue-count"></span><svg class="pub-caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="pub-chip" id="pub-venue-btn" aria-expanded="false" aria-controls="pub-venue-panel"><span class="lang-en">Publisher / Venue</span><span class="lang-ko">출판사·학회</span> <span class="pub-badge" id="pub-venue-count"></span><svg class="pub-caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <div class="pub-venue-panel" id="pub-venue-panel">
     <div class="pub-venue-inner">
@@ -77,7 +77,7 @@ title: Publications
 - 배지호, **이민재**, 김웅식, 이수원. SLAM 기반 불법 주정차 탐지 시스템. *2023년 한국정보기술학회 추계종합학술대회*.
 
 <script>
-  // Publications filters: "1st author only" toggle + venue checkboxes.
+  // Publications filters: "1st author only" toggle + venue checkboxes by publisher.
   // Everything is derived from the list itself: an entry is first-author when
   // it starts with the bold name, and its venue is the italic text, normalized
   // so repeat venues (ICRA 2026 / ICRA 2026 LBR, AAAI 2026, ...) collapse to one.
@@ -125,30 +125,84 @@ title: Publications
     sections.forEach(function (s) { all = all.concat(s.items); });
     if (!all.length) return;
 
-    // Unique venues, most frequent first.
+    // Unique venues, grouped by publisher. A venue missing from PUBLISHERS still
+    // shows up, under "Other"; add it here to give it a publisher.
+    var PUBLISHERS = [
+      { en: 'IEEE', ko: 'IEEE', venues: ['RA-L', 'ICRA', 'IEEE Access'] },
+      { en: 'KIIT', ko: '한국정보기술학회', venues: ['한국정보기술학회논문지', '한국정보기술학회 추계종합학술대회'] },
+      { en: 'ACM', ko: 'ACM', venues: ['SIGGRAPH Asia'] },
+      { en: 'AAAI', ko: 'AAAI', venues: ['AAAI', 'AAAI Workshop'] },
+      { en: 'Elsevier', ko: 'Elsevier', venues: ['Pattern Recognition'] },
+      { en: 'MDPI', ko: 'MDPI', venues: ['Applied Sciences'] },
+      { en: 'Tech Science Press', ko: 'Tech Science Press', venues: ['CMES'] }
+    ];
+    // Shorter bilingual labels where the publisher name would repeat.
+    var LABELS = {
+      '한국정보기술학회논문지': ['Journal of KIIT', '논문지'],
+      '한국정보기술학회 추계종합학술대회': ['KIIT Fall Conference', '추계종합학술대회'],
+      'AAAI': ['AAAI Conference', 'AAAI 본 학회'],
+      'AAAI Workshop': ['AAAI Workshop', 'AAAI 워크숍']
+    };
+
     var counts = {};
     all.forEach(function (it) { if (it.venue) counts[it.venue] = (counts[it.venue] || 0) + 1; });
-    var venues = Object.keys(counts).sort(function (a, b) {
-      return counts[b] - counts[a] || a.localeCompare(b);
+    var other = { en: 'Other', ko: '기타', venues: [], last: true };
+    Object.keys(counts).forEach(function (v) {
+      var known = PUBLISHERS.some(function (p) { return p.venues.indexOf(v) > -1; });
+      if (!known) other.venues.push(v);
+    });
+    var byCount = function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); };
+    var groups = PUBLISHERS.concat(other).map(function (p) {
+      var vs = p.venues.filter(function (v) { return counts[v]; }).sort(byCount);
+      return { en: p.en, ko: p.ko, last: !!p.last, venues: vs,
+               total: vs.reduce(function (n, v) { return n + counts[v]; }, 0) };
+    }).filter(function (g) { return g.total; }).sort(function (a, b) {
+      return (a.last - b.last) || b.total - a.total || a.en.localeCompare(b.en);
     });
 
-    var list = document.getElementById('pub-venue-list');
-    venues.forEach(function (v) {
+    function checkbox(cls, en, ko, n) {
       var lab = document.createElement('label');
-      lab.className = 'pub-venue';
+      lab.className = cls;
       var cb = document.createElement('input');
       cb.type = 'checkbox';
       cb.checked = true;
-      cb.value = v;
-      var name = document.createElement('span');
-      name.textContent = v;
-      var c = document.createElement('span');
-      c.className = 'pub-venue-n';
-      c.textContent = counts[v];
-      lab.appendChild(cb); lab.appendChild(name); lab.appendChild(c);
-      list.appendChild(lab);
+      lab.appendChild(cb);
+      [['lang-en', en], ['lang-ko', ko], ['pub-venue-n', n]].forEach(function (x) {
+        var sp = document.createElement('span');
+        sp.className = x[0];
+        sp.textContent = x[1];
+        lab.appendChild(sp);
+      });
+      return { label: lab, box: cb };
+    }
+
+    var list = document.getElementById('pub-venue-list');
+    var boxes = [];
+    groups.forEach(function (g) {
+      var row = document.createElement('div');
+      row.className = 'pub-group';
+      row.setAttribute('role', 'group');
+      row.setAttribute('aria-label', g.en);
+      var head = checkbox('pub-publisher', g.en, g.ko, g.total);
+      var kids = document.createElement('div');
+      kids.className = 'pub-group-venues';
+      g.box = head.box;
+      g.boxes = g.venues.map(function (v) {
+        var t = LABELS[v] || [v, v];
+        var c = checkbox('pub-venue', t[0], t[1], counts[v]);
+        c.box.value = v;
+        kids.appendChild(c.label);
+        boxes.push(c.box);
+        return c.box;
+      });
+      // The publisher box switches all of its venues at once.
+      g.box.addEventListener('change', function () {
+        g.boxes.forEach(function (b) { b.checked = g.box.checked; });
+      });
+      row.appendChild(head.label);
+      row.appendChild(kids);
+      list.appendChild(row);
     });
-    var boxes = list.querySelectorAll('input');
 
     var firstBtn = document.getElementById('pub-first');
     var venueBtn = document.getElementById('pub-venue-btn');
@@ -160,6 +214,11 @@ title: Publications
     function apply() {
       var on = {}, nOn = 0;
       for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) { on[boxes[i].value] = 1; nOn++; }
+      groups.forEach(function (g) {
+        var n = g.boxes.filter(function (b) { return b.checked; }).length;
+        g.box.checked = n === g.boxes.length;
+        g.box.indeterminate = n > 0 && n < g.boxes.length;
+      });
       var venueFiltered = nOn < boxes.length;
       var filtering = firstOnly || venueFiltered;
       var shown = 0;
