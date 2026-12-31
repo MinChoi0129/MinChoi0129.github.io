@@ -11,7 +11,7 @@ title: Publications
 
 <h1><span class="lang-en">Publications</span><span class="lang-ko">논문</span></h1>
 
-<p><span class="lang-en">First author: 10 · Co-author: 13</span><span class="lang-ko">주저자 10편 · 공저자 13편</span></p>
+<p><span class="lang-en">First author: 10 · Co-author: 12</span><span class="lang-ko">주저자 10편 · 공저자 12편</span></p>
 
 <div class="pub-tools" id="pub-tools" hidden>
   <div class="pub-tools-bar">
@@ -38,13 +38,14 @@ title: Publications
 
 <div class="under-review" markdown="1">
 
+- S. Park, **Minjae Lee**, U. Kim, J. Bae, and S. Lee. Early Detection of Failure Onset in 3D Printing: A Foundation-Segmentation Pipeline. *SSRN Preprint*, 2026.
+
 </div>
 
 ## <span class="lang-en">International Journals</span><span class="lang-ko">국제 저널</span>
 
 - U. Kim, **Minjae Lee**, and S. Lee. TT-FSI: Scalable Faithful Shapley Interactions via Tensor-Train. *IEEE Access*, 14, 168534–168548, 2026.
 - J. Bae, **Minjae Lee**, S. J. Buu, S. M. Choi, and S. Lee. Enhancing Monocular 3D Semantic Scene Graph Prediction via Cross-Modality Knowledge Distillation. *Pattern Recognition*, 183, 115175, 2026.
-- S. Park, **Minjae Lee**, U. Kim, J. Bae, and S. Lee. Early Detection of Failure Onset in 3D Printing: A Foundation-Segmentation Pipeline. *Engineering Applications of Artificial Intelligence (EAAI)*, 2026.
 - **Minjae Lee**, J. Bae, J. Kim, G. W. Kim, and S. Lee. LoRa-MOS: Density-Decay-Robust LiDAR Moving Object Segmentation via Logarithmic Spatial Representation and Range-Balanced Learning. *IEEE Robotics and Automation Letters (RA-L)*, 11(12), 13789–13796, 2026.
 - **Minjae Lee**, U. Kim, G. W. Kim, and S. Lee. SwiftMOS: A Fast and Lightweight Moving Object Segmentation via Feature Flowing Direct View Transformation. *IEEE Robotics and Automation Letters (RA-L)*, 11(3), 2873–2880, 2026.
 - **Minjae Lee**, S. Lee, and H. Seo. Enhancing Early Alzheimer's Disease Detection via Transfer Learning: From Big Structural MRI Datasets to Ethnically Distinct Small Cohorts. *Applied Sciences*, 16(2), 1004, 2026.
