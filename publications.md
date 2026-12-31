@@ -38,8 +38,6 @@ title: Publications
 
 <div class="under-review" markdown="1">
 
-- S. Park, **Minjae Lee**, U. Kim, J. Bae, and S. Lee. Early Detection of Failure Onset in 3D Printing: A Foundation-Segmentation Pipeline. *SSRN Preprint*, 2026.
-
 </div>
 
 ## <span class="lang-en">International Journals</span><span class="lang-ko">국제 저널</span>
