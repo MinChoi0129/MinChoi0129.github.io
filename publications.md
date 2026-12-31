@@ -38,6 +38,8 @@ title: Publications
 
 <div class="under-review" markdown="1">
 
+- **Minjae Lee**, Y. Jo, G. Kim, D. O. Kang, and H. Kim. DéjàVu: Training-Free Geometry-Consistent and Trajectory-Faithful Video World Model. *IPIU 2027*, <span class="lang-en">under review</span><span class="lang-ko">심사 중</span>.
+
 </div>
 
 ## <span class="lang-en">International Journals</span><span class="lang-ko">국제 저널</span>
